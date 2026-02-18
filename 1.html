@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Animated Maze Game | Escape the Neon Labyrinth</title>
+  <meta name="description" content="A visually rich CSS Animated Maze Game. Navigate through the neon labyrinth and escape before time runs out!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo">⬡</span>
+      <h1 class="header-title">Neon Labyrinth</h1>
+      <span class="header-logo">⬡</span>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main-content">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen active" aria-label="Start Screen">
+      <div class="screen-card">
+        <div class="glow-ring"></div>
+        <h2 class="screen-title">Escape the<br /><span class="accent">Labyrinth</span></h2>
+        <p class="screen-subtitle">Navigate the neon maze before time runs out.</p>
+
+        <ul class="instructions" aria-label="Game Instructions">
+          <li><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Arrow Keys to move</li>
+          <li>Reach the <span class="goal-label">★ Goal</span> before time expires</li>
+          <li>Avoid the walls — they will stop you!</li>
+        </ul>
+
+        <div class="difficulty-selector" role="group" aria-label="Difficulty">
+          <span class="diff-label">Difficulty:</span>
+          <button class="diff-btn active" id="diff-easy" data-diff="easy">Easy</button>
+          <button class="diff-btn" id="diff-medium" data-diff="medium">Medium</button>
+          <button class="diff-btn" id="diff-hard" data-diff="hard">Hard</button>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary" aria-label="Start Game">
+          <span>Start Game</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen" aria-label="Game Screen">
+
+      <!-- Top HUD Bar -->
+      <div class="hud-bar" role="status" aria-live="polite">
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="score-display">0</span>
+        </div>
+
+        <div class="hud-item hud-center">
+          <div class="timer-ring" id="timer-ring">
+            <svg viewBox="0 0 60 60" class="timer-svg">
+              <circle cx="30" cy="30" r="26" class="timer-track" />
+              <circle cx="30" cy="30" r="26" class="timer-fill" id="timer-circle" />
+            </svg>
+            <span class="timer-text" id="timer-display">60</span>
+          </div>
+        </div>
+
+        <div class="hud-item hud-right">
+          <button id="restart-btn" class="btn btn-secondary" aria-label="Restart Game">↺ Restart</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap" aria-label="Time Remaining">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Maze Container -->
+      <div class="maze-wrapper">
+        <div class="maze-grid" id="maze-grid" role="grid" aria-label="Maze Grid">
+          <!-- Cells injected by JS -->
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <nav class="mobile-controls" aria-label="Mobile Controls">
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="ctrl-up" aria-label="Move Up">▲</button>
+        </div>
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="ctrl-left" aria-label="Move Left">◀</button>
+          <button class="ctrl-btn ctrl-center" id="ctrl-down" aria-label="Move Down">▼</button>
+          <button class="ctrl-btn" id="ctrl-right" aria-label="Move Right">▶</button>
+        </div>
+      </nav>
+
+    </section>
+
+    <!-- WIN SCREEN -->
+    <section id="win-screen" class="screen" aria-label="Win Screen">
+      <div class="screen-card win-card">
+        <div class="confetti-burst" id="confetti-burst" aria-hidden="true"></div>
+        <h2 class="screen-title">You <span class="accent">Escaped!</span></h2>
+        <p class="screen-subtitle">The labyrinth couldn't hold you.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">Time Left</span>
+            <span class="stat-value" id="final-time">--</span>
+            <span class="stat-unit">sec</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="final-score">--</span>
+            <span class="stat-unit">pts</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Moves</span>
+            <span class="stat-value" id="final-moves">--</span>
+            <span class="stat-unit">steps</span>
+          </div>
+        </div>
+
+        <button id="play-again-btn" class="btn btn-primary" aria-label="Play Again">Play Again</button>
+        <button id="win-menu-btn" class="btn btn-ghost" aria-label="Main Menu">Main Menu</button>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="gameover-screen" class="screen" aria-label="Game Over Screen">
+      <div class="screen-card gameover-card">
+        <h2 class="screen-title">Time's <span class="accent-red">Up!</span></h2>
+        <p class="screen-subtitle">The labyrinth has claimed another soul.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="go-score">--</span>
+            <span class="stat-unit">pts</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Moves</span>
+            <span class="stat-value" id="go-moves">--</span>
+            <span class="stat-unit">steps</span>
+          </div>
+        </div>
+
+        <button id="gameover-retry-btn" class="btn btn-primary" aria-label="Try Again">Try Again</button>
+        <button id="gameover-menu-btn" class="btn btn-ghost" aria-label="Main Menu">Main Menu</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Frontend Assignment &mdash; CSS Animated Maze Game &mdash; <span id="year"></span></p>
+  </footer>
+
+  <script src="jss/script.js"></script>
+</body>
+</html>
